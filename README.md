@@ -7,4 +7,4 @@ Study together, chat and learn with an AI teacher.
 Download the latest CLASSWORK APK from the Releases section.
 
 ## Version
-v1.4
+v1.5
