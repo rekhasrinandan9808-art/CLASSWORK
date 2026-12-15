@@ -1,431 +1,165 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#071426">
-
-  <title>CLASSWORK | Where Intelligence Begins</title>
-
-  <meta name="description"
-        content="CLASSWORK helps students learn with AI, study together, chat with friends and grow smarter.">
-
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    :root {
-      --bg: #071426;
-      --cyan: #00E5FF;
-      --white: #F2F7FF;
-      --muted: #9DB1C8;
-      --card: rgba(255,255,255,0.045);
-      --border: rgba(0,229,255,0.15);
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      min-height: 100vh;
-      overflow-x: hidden;
-      background:
-        radial-gradient(ellipse at 50% 0%, #10365a 0%, transparent 55%),
-        var(--bg);
-      color: var(--white);
-      font-family: Arial, sans-serif;
-    }
-
-    a {
-      text-decoration: none;
-    }
-
-    .navbar {
-      width: 100%;
-      padding: 24px 8%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: relative;
-      z-index: 2;
-    }
-
-    .brand {
-      font-size: 23px;
-      font-weight: 900;
-      letter-spacing: 1px;
-      color: var(--white);
-    }
-
-    .brand span {
-      color: var(--cyan);
-    }
-
-    .nav-version {
-      color: var(--muted);
-      font-size: 13px;
-      border: 1px solid var(--border);
-      padding: 8px 14px;
-      border-radius: 30px;
-    }
-
-    .hero {
-      min-height: 76vh;
-      padding: 80px 20px 65px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      position: relative;
-    }
-
-    .hero-content {
-      max-width: 800px;
-      animation: appear 1s ease both;
-    }
-
-    .eyebrow {
-      display: inline-block;
-      color: var(--cyan);
-      background: rgba(0,229,255,0.08);
-      border: 1px solid var(--border);
-      padding: 9px 17px;
-      border-radius: 30px;
-      font-size: 12px;
-      font-weight: bold;
-      letter-spacing: 2px;
-      margin-bottom: 30px;
-    }
-
-    h1 {
-      font-size: clamp(52px, 10vw, 94px);
-      font-weight: 900;
-      letter-spacing: -4px;
-      line-height: 1.05;
-    }
-
-    h1 span {
-      color: var(--cyan);
-      text-shadow: 0 0 35px rgba(0,229,255,0.3);
-    }
-
-    .tagline {
-      color: var(--cyan);
-      font-size: 18px;
-      letter-spacing: 4px;
-      margin-top: 17px;
-      text-transform: uppercase;
-    }
-
-    .description {
-      color: var(--muted);
-      max-width: 570px;
-      margin: 28px auto 0;
-      line-height: 1.8;
-      font-size: 16px;
-    }
-
-    .actions {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-top: 35px;
-    }
-
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px 28px;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: bold;
-      transition: 0.25s ease;
-    }
-
-    .primary {
-      background: var(--cyan);
-      color: var(--bg);
-      box-shadow: 0 0 25px rgba(0,229,255,0.2);
-    }
-
-    .primary:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 0 38px rgba(0,229,255,0.4);
-    }
-
-    .secondary {
-      color: var(--white);
-      border: 1px solid var(--border);
-      background: rgba(255,255,255,0.04);
-    }
-
-    .secondary:hover {
-      border-color: var(--cyan);
-      color: var(--cyan);
-    }
-
-    .features {
-      padding: 65px 8% 90px;
-      text-align: center;
-    }
-
-    .section-title {
-      font-size: 30px;
-      margin-bottom: 12px;
-    }
-
-    .section-title span {
-      color: var(--cyan);
-    }
-
-    .section-subtitle {
-      color: var(--muted);
-      font-size: 14px;
-      margin-bottom: 42px;
-    }
-
-    .feature-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-      max-width: 1050px;
-      margin: auto;
-    }
-
-    .feature-card {
-      padding: 32px 23px;
-      background: var(--card);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 17px;
-      text-align: left;
-      transition: 0.3s ease;
-    }
-
-    .feature-card:hover {
-      transform: translateY(-7px);
-      border-color: var(--border);
-      background: rgba(0,229,255,0.055);
-    }
-
-    .feature-icon {
-      font-size: 30px;
-      margin-bottom: 22px;
-    }
-
-    .feature-card h3 {
-      font-size: 18px;
-      margin-bottom: 12px;
-    }
-
-    .feature-card p {
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.7;
-    }
-
-    .bottom-cta {
-      max-width: 900px;
-      margin: 0 auto 85px;
-      padding: 48px 25px;
-      text-align: center;
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      background:
-        radial-gradient(ellipse at center, rgba(0,229,255,0.1), transparent 70%),
-        rgba(255,255,255,0.025);
-    }
-
-    .bottom-cta h2 {
-      font-size: 28px;
-      margin-bottom: 12px;
-    }
-
-    .bottom-cta p {
-      color: var(--muted);
-      line-height: 1.7;
-      margin-bottom: 25px;
-    }
-
-    footer {
-      border-top: 1px solid rgba(255,255,255,0.08);
-      padding: 25px 8%;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 15px;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    footer span {
-      color: var(--cyan);
-    }
-
-    @keyframes appear {
-      from {
-        opacity: 0;
-        transform: translateY(25px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @media (max-width: 700px) {
-      .navbar {
-        padding: 20px 6%;
-      }
-
-      .hero {
-        min-height: 70vh;
-        padding: 65px 20px;
-      }
-
-      h1 {
-        letter-spacing: -2px;
-      }
-
-      .tagline {
-        font-size: 13px;
-        letter-spacing: 3px;
-      }
-
-      .description {
-        font-size: 14px;
-      }
-
-      .feature-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .features {
-        padding: 50px 7%;
-      }
-
-      footer {
-        justify-content: center;
-        text-align: center;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d1d">
+<title>CLASSWORK — Learn beyond the classroom</title>
+<style>
+:root{
+  --bg:#0b0b16;--ink:#f7f5ff;--muted:#b7b2c9;--cyan:#83eadb;
+  --violet:#b8a0ff;--glass:rgba(255,255,255,.085);
+  --line:rgba(255,255,255,.19);--shadow:0 24px 80px rgba(0,0,0,.38)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+ background:
+ radial-gradient(ellipse at 8% 12%,rgba(255,111,173,.23),transparent 31rem),
+ radial-gradient(ellipse at 88% 16%,rgba(88,225,202,.19),transparent 30rem),
+ radial-gradient(ellipse at 75% 72%,rgba(153,117,255,.21),transparent 31rem),
+ radial-gradient(ellipse at 20% 88%,rgba(255,184,107,.13),transparent 28rem),var(--bg);
+ min-height:100vh;overflow-x:hidden
+}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.15;
+ background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+ background-size:54px 54px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.wrap{width:min(1160px,calc(100% - 44px));margin:auto}
+.glass{background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.045) 48%,rgba(255,255,255,.075));border:1px solid var(--line);box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.16);backdrop-filter:blur(28px) saturate(145%);-webkit-backdrop-filter:blur(28px) saturate(145%)}
+nav{height:78px;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:5}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.11em}
+.brand-mark{width:37px;height:37px;border-radius:13px;display:grid;place-items:center;color:#071426;font-weight:950;background:linear-gradient(135deg,#ffe0ec,#ff9ecb 35%,#9beee0 68%,#c1adff);box-shadow:0 0 28px #f59acb55}
+.navlinks{display:flex;gap:30px;color:var(--muted);font-size:14px}
+.navlinks a:hover{color:white}
+.nav-cta,.primary,.secondary{border-radius:999px;padding:12px 19px;font-weight:700;font-size:14px;transition:.25s;display:inline-flex;align-items:center;justify-content:center;gap:9px}
+.nav-cta,.secondary{border:1px solid var(--line);background:rgba(255,255,255,.07)}
+.primary{color:#071426;background:linear-gradient(110deg,#ffd5e6,#ffc18c 35%,#a8f0dc 68%,#c3b0ff);box-shadow:0 10px 35px #d99acb33;border:0}
+.primary:hover,.secondary:hover,.nav-cta:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.hero{min-height:670px;display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:55px;padding:70px 0 90px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid #9cebd044;background:linear-gradient(110deg,#ff9ecb18,#8cebd018,#b7a0ff18);padding:8px 13px;border-radius:999px;color:#d8fff5;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.dot{width:7px;height:7px;border-radius:50%;background:#78f0df;box-shadow:0 0 12px #78f0df}
+h1{font-size:clamp(48px,6.4vw,82px);line-height:.99;letter-spacing:-.065em;margin:25px 0 22px;max-width:650px}
+h1 span{background:linear-gradient(100deg,#ffb8d4,#ffd49b 35%,#9debdc 68%,#c5b4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:17px;line-height:1.75;color:var(--muted);max-width:520px}
+.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+.micro{color:#8190aa;font-size:12px;margin-top:18px}
+.stage{min-height:470px;position:relative;display:grid;place-items:center}
+.orbit{position:absolute;width:390px;height:390px;border:1px solid #a5dfff24;border-radius:50%;transform:rotate(-22deg)}
+.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #a5dfff20;border-radius:50%;inset:35px}
+.orbit:after{inset:78px}
+.glow{position:absolute;width:270px;height:270px;border-radius:50%;background:conic-gradient(from 30deg,#ff8ebd,#ffc58e,#83e8d5,#a18cff,#ff8ebd);filter:blur(90px);opacity:.25}
+.dashboard{width:min(100%,440px);border-radius:27px;padding:20px;position:relative;transform:rotate(2deg)}
+.dash-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:17px;border-bottom:1px solid var(--line)}
+.dash-title{font-size:13px;font-weight:750;letter-spacing:.08em}
+.live{font-size:10px;color:#a4f3db;background:#73e8c51a;border:1px solid #73e8c544;padding:6px 9px;border-radius:99px}
+.welcome{padding:20px 0 16px}
+.welcome small{color:var(--muted)}
+.welcome h3{font-size:24px;margin:7px 0}
+.dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.tile{padding:15px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.025));border-radius:17px;min-height:115px}
+.tile:nth-child(1){background:linear-gradient(145deg,rgba(255,143,190,.17),rgba(255,255,255,.035))}
+.tile:nth-child(2){background:linear-gradient(145deg,rgba(119,226,204,.16),rgba(255,255,255,.035))}
+.tile:nth-child(3){background:linear-gradient(145deg,rgba(255,193,126,.15),rgba(255,255,255,.035))}
+.tile:nth-child(4){background:linear-gradient(145deg,rgba(173,150,255,.17),rgba(255,255,255,.035))}
+.tile-icon{font-size:20px}
+.tile b{display:block;margin-top:13px;font-size:13px}
+.tile small{color:var(--muted);font-size:11px}
+.progress{height:5px;border-radius:10px;background:#ffffff20;margin-top:12px;overflow:hidden}
+.progress i{display:block;width:72%;height:100%;border-radius:10px;background:linear-gradient(90deg,#ff9fc8,#ffc58c,#83e8d5,#b6a0ff)}
+.float-card{position:absolute;padding:13px 16px;border-radius:17px;font-size:12px;color:#dce9ff}
+.float-card b{display:block;font-size:14px;margin-bottom:4px}
+.float-one{left:-5px;top:74px;transform:rotate(-7deg)}
+.float-two{right:-8px;bottom:63px;transform:rotate(6deg)}
+.section{padding:75px 0}
+.section-head{text-align:center;max-width:650px;margin:0 auto 38px}
+.kicker{color:var(--cyan);font-size:11px;letter-spacing:.17em;text-transform:uppercase;font-weight:800}
+h2{font-size:clamp(30px,4vw,47px);letter-spacing:-.045em;margin:12px 0}
+.section-head p{color:var(--muted);line-height:1.7}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feature{padding:25px;border-radius:23px;min-height:220px;transition:.25s}
+.feature:hover{transform:translateY(-5px);border-color:#e5b8e988}
+.feature-icon{width:45px;height:45px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,#ffadd02e,#ffc98d2a,#83e8d52a,#a99aff30);font-size:21px}
+.feature:nth-child(1) .feature-icon{background:linear-gradient(135deg,#ff9fc83b,#ffcf9a30);box-shadow:0 8px 24px #ff9fc81a}
+.feature:nth-child(2) .feature-icon{background:linear-gradient(135deg,#8debd33b,#8acbff30);box-shadow:0 8px 24px #8debd31a}
+.feature:nth-child(3) .feature-icon{background:linear-gradient(135deg,#b7a0ff3b,#f3a6d530);box-shadow:0 8px 24px #b7a0ff1a}
+.feature h3{font-size:18px;margin:19px 0 8px}
+.feature p{font-size:14px;line-height:1.7;color:var(--muted);margin:0}
+.band{border-radius:30px;padding:38px;display:flex;align-items:center;justify-content:space-between;gap:25px;position:relative;overflow:hidden}
+.band:after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:conic-gradient(#ff9fc8,#ffc58c,#83e8d5,#b6a0ff,#ff9fc8);filter:blur(100px);opacity:.19;right:18%;top:-150px}
+.band h2{font-size:clamp(27px,4vw,40px);margin:0 0 10px}
+.band p{color:var(--muted);margin:0;line-height:1.6}
+footer{padding:38px 0 45px;color:#8794ad;font-size:12px}
+.footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center;border-top:1px solid var(--line);padding-top:25px}
+footer strong{color:#eaf4ff;letter-spacing:.1em}
+@media(max-width:850px){.hero{grid-template-columns:1fr;gap:15px;padding-top:55px}.stage{min-height:440px}.features{grid-template-columns:1fr 1fr}.navlinks{gap:15px}}
+@media(max-width:580px){.wrap{width:min(100% - 30px,1160px)}nav{height:68px}.navlinks{display:none}.hero{padding:48px 0 55px;min-height:0}h1{font-size:54px}.lead{font-size:15px}.stage{min-height:370px}.orbit{width:300px;height:300px}.dashboard{padding:15px}.float-one{left:-4px;top:30px}.float-two{right:-3px;bottom:25px}.features{grid-template-columns:1fr}.feature{min-height:0}.section{padding:55px 0}.band{padding:27px;align-items:flex-start;flex-direction:column}.footer-inner{align-items:flex-start;flex-direction:column}}
+</style>
 </head>
-
 <body>
-
-  <nav class="navbar">
-    <div class="brand">CLASS<span>WORK</span></div>
-    <div class="nav-version">ANDROID · V1.5</div>
+<div class="wrap">
+  <nav>
+    <a class="brand" href="#"><span class="brand-mark">C</span><span>CLASSWORK</span></a>
+    <div class="navlinks"><a href="#experience">Experience</a><a href="#features">Features</a><a href="#about">About</a></div>
+    <a class="nav-cta" href="#get-started">Get started <span>↗</span></a>
   </nav>
 
   <main>
-
-    <section class="hero">
-      <div class="hero-content">
-
-        <div class="eyebrow">YOUR LEARNING SPACE</div>
-
-        <h1>CLASS<span>WORK</span></h1>
-
-        <div class="tagline">Where Intelligence Begins</div>
-
-        <p class="description">
-          More than just a study app. Learn with your AI teacher,
-          connect with friends, share knowledge and make every
-          learning moment count.
-        </p>
-
+    <section class="hero" id="experience">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> Your learning space, reimagined</div>
+        <h1>Make room<br>for <span>curiosity.</span></h1>
+        <p class="lead">A calmer place to understand more, work together and keep your learning moving. Meet CLASSWORK — where your classroom connects with the way you learn.</p>
         <div class="actions">
-
-          <!-- UPDATED APK DOWNLOAD LINK -->
-          <a class="button primary"
-             href="https://github.com/rekhasrinandan9808-art/CLASSWORK/releases/download/v1.5/classwork.v1.5.apk">
-            ↓ &nbsp; Download CLASSWORK
-          </a>
-
-          <a class="button secondary"
-             href="https://github.com/rekhasrinandan9808-art/CLASSWORK">
-            Explore Project →
-          </a>
-
+          <a class="primary" href="https://github.com/rekhasrinandan9808-art/CLASSWORK/releases/latest/download/app-release.apk">Get the Android app <span>↓</span></a>
+          <a class="secondary" href="#features">Explore the space <span>↘</span></a>
         </div>
+        <div class="micro">Designed for learning together. Built for curious minds.</div>
+      </div>
 
+      <div class="stage" aria-label="Illustration of a glass learning dashboard">
+        <div class="orbit"></div><div class="glow"></div>
+        <div class="dashboard glass">
+          <div class="dash-top"><div class="dash-title">CLASSWORK / YOUR SPACE</div><div class="live">● YOUR SPACE</div></div>
+          <div class="welcome"><small>A little progress goes a long way</small><h3>Good to see you.</h3><small>Your learning space is ready.</small></div>
+          <div class="dash-grid">
+            <div class="tile"><div class="tile-icon">✦</div><b>AI Teacher</b><small>Explore a concept</small></div>
+            <div class="tile"><div class="tile-icon">⌘</div><b>Study circles</b><small>Learn with friends</small></div>
+            <div class="tile"><div class="tile-icon">▤</div><b>Your materials</b><small>Keep things together</small></div>
+            <div class="tile"><div class="tile-icon">↗</div><b>Keep progressing</b><small>One step at a time</small><div class="progress"><i></i></div></div>
+          </div>
+        </div>
+        <div class="float-card float-one glass"><b>Learn at your pace</b><span>Questions are welcome here.</span></div>
+        <div class="float-card float-two glass"><b>Better together</b><span>Make learning a shared thing.</span></div>
       </div>
     </section>
 
-    <section class="features">
-
-      <h2 class="section-title">
-        Everything you need to <span>learn better.</span>
-      </h2>
-
-      <p class="section-subtitle">
-        Built to bring learning and connection together.
-      </p>
-
-      <div class="feature-grid">
-
-        <div class="feature-card">
-          <div class="feature-icon">✦</div>
-          <h3>AI Teacher</h3>
-          <p>
-            Understand concepts, ask questions and learn
-            with an AI-powered study companion.
-          </p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon">◉</div>
-          <h3>Connect with Friends</h3>
-          <p>
-            Chat, communicate and stay connected
-            with your study circle.
-          </p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon">▤</div>
-          <h3>Study Together</h3>
-          <p>
-            Bring your learning materials and study
-            activities together in one place.
-          </p>
-        </div>
-
+    <section class="section" id="features">
+      <div class="section-head">
+        <div class="kicker">A space that works with you</div>
+        <h2>Less scattered. More connected.</h2>
+        <p>Bring the parts of student life into one thoughtful space, with room to focus and room to collaborate.</p>
+      </div>
+      <div class="features">
+        <article class="feature glass"><div class="feature-icon">✧</div><h3>An AI learning companion</h3><p>Explore topics, ask questions and work through concepts at a pace that feels right.</p></article>
+        <article class="feature glass"><div class="feature-icon">◎</div><h3>Your people, closer</h3><p>Connect with classmates and keep conversations around learning in one place.</p></article>
+        <article class="feature glass"><div class="feature-icon">▧</div><h3>Study in one space</h3><p>Keep study materials and shared learning activities easier to find and revisit.</p></article>
       </div>
     </section>
 
-    <section class="bottom-cta">
-
-      <h2>Your next learning journey starts here.</h2>
-
-      <p>
-        Download CLASSWORK and make your study experience
-        more connected and interactive.
-      </p>
-
-      <!-- UPDATED APK DOWNLOAD LINK -->
-      <a class="button primary"
-         href="https://github.com/rekhasrinandan9808-art/CLASSWORK/releases/download/v1.5/classwork.v1.5.apk">
-        Get CLASSWORK — Android
-      </a>
-
+    <section class="section" id="about">
+      <div class="band glass">
+        <div><div class="kicker">Where Intelligence Begins</div><h2>Make learning feel connected.</h2><p>Open your space, bring your questions and take the next step.</p></div>
+        <a class="primary" href="https://github.com/rekhasrinandan9808-art/CLASSWORK/releases/latest/download/app-release.apk">Explore CLASSWORK <span>↗</span></a>
+      </div>
     </section>
-
   </main>
 
-  <footer>
-    <div>© 2026 <span>GENESYNTECH</span></div>
-    <div>CLASSWORK · Where Intelligence Begins</div>
-    <div>Android App · Version 1.5</div>
+  <footer id="get-started">
+    <div class="footer-inner"><div><strong>CLASSWORK</strong><div style="margin-top:7px">Where Intelligence Begins.</div></div><div>© 2026 CLASSWORK · A space to learn together.</div></div>
   </footer>
-
+</div>
 </body>
 </html>
