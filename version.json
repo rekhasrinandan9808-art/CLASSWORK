@@ -1,8 +1,8 @@
 {
-  "versionCode": 8,
+  "versionCode": 9,
   "versionName": "1.7.2",
   "apkUrl": "https://github.com/rekhasrinandan9808-art/CLASSWORK/releases/download/v1.7.2/classwork-v1.7.2.apk",
-  "sha256": "18E9EAB3777879C01B292C59E9E054E2F73F915DE17F4F5AAA24DD253C2B2D4E",
-  "notes": "CLASSWORK 1.7.2 security and reliability update.",
+  "sha256": "3E866B9FB796256E6492E1515F3E3E8591541B4E4CA552CE0207972C5C17021C",
+  "notes": "CLASSWORK 1.7.2 update.",
   "force": false
 }
