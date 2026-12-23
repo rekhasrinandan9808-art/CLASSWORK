@@ -1,194 +1,57 @@
 # CLASSWORK
+### Where Intelligence Begins
 
-### Study together. Chat together. Learn together.
+CLASSWORK is an Android app for student learning, communication and collaboration, built by GENESYNTECH.
 
-CLASSWORK is an Android learning and communication platform designed to help students study, collaborate, share resources, and learn with an AI-powered tutor.
+## What's new in 1.8.0
+- Liquid glass thumb dock with instant tab switching, a name pill, new icons and your profile picture
+- Cleaner tabs grouped by task, including inside groups
+- WhatsApp-style settings page
+- App tour with arrows pointing at the real buttons
+- New colours and better dark mode
 
-It brings student communication and learning tools together in one application.
+## Navigation
 
-[Download CLASSWORK v1.6](https://github.com/rekhasrinandan9808-art/CLASSWORK/releases/tag/v1.6) · [View Source Code](https://github.com/rekhasrinandan9808-art/CLASSWORK)
-
----
-
-## Features
-
-### AI Learning Assistant
-- AI-powered learning and doubt clarification.
-- Ask questions and receive explanations.
-- Learn concepts from foundational to advanced levels.
-- Conversational learning experience.
-
-### Student Communication
-- Individual conversations.
-- Group conversations.
-- Connect and communicate with classmates.
-- Share learning-related information.
-
-### Study & Learning
-- Study materials and learning resources.
-- Support for collaborative learning.
-- A central place for student learning activities.
-
-### User Accounts
-- Email and password authentication.
-- Individual student accounts.
-- Personal profiles.
-
-### Additional Features
-- Modern Android interface.
-- Dedicated learning and communication experience.
-- Designed for students and academic communities.
-
-*Feature availability depends on the current application build and backend configuration.*
-
----
-
-## Technology Stack
-
-| Technology | Purpose |
+| Tab | Contents |
 |---|---|
-| Kotlin | Main programming language |
-| Jetpack Compose | Android UI |
-| Android Studio | Development environment |
-| Supabase | Backend services and authentication |
-| Git & GitHub | Source control and project hosting |
+| Today | Study goal, assignments, notes |
+| Learn | Teacher (AI, faculty notes), Subjects, Revise (flashcards, exam plan), Code (Python) |
+| Groups | Chat, Work, Resources, People |
+| Connect | Chats, Calls |
+| Progress | Learning progress |
+| Me | Account, privacy, notifications, appearance, app tour, sign out |
 
----
+Tap a tab to switch. Tap it again, hold it or swipe up on the dock to open its menu.
 
-## Project Structure
+## Tech stack
+Kotlin, Jetpack Compose, Supabase, Firebase Cloud Messaging, WorkManager, WebRTC, Ktor, Kotlin Serialization, ML Kit, PDFBox.
+Package `com.genesyntech.classwork`, minimum Android 8.0 (API 26).
 
-```text
-CLASSWORK/
-│
-├── app/
-│   └── src/
-│       └── main/
-│           ├── java/
-│           │   └── com/genesyntech/classwork/
-│           ├── res/
-│           └── AndroidManifest.xml
-│
-├── supabase/
-│   └── functions/
-│
-├── gradle/
-├── build.gradle.kts
-├── settings.gradle.kts
-└── README.md
-```
+## Setup
+1. Clone the repository and open it in Android Studio.
+2. Copy `local.properties.example` to `local.properties` and fill in your values.
+3. Add your `google-services.json` to `app/` for notifications.
+4. Run the migrations in `supabase/` in order, and deploy the Edge Functions in `supabase/functions/`.
+5. Sync Gradle and run.
 
-*The structure above is a simplified overview.*
-
----
-
-## Getting Started
-
-### Requirements
-
-- Android Studio
-- JDK compatible with the project's Gradle configuration
-- Android SDK
-- Git
-- A configured Supabase project
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/rekhasrinandan9808-art/CLASSWORK.git
-```
-
-### 2. Open the project
-
-Open the cloned `CLASSWORK` folder in Android Studio.
-
-Allow Gradle to synchronize the project.
-
-### 3. Configure Supabase
-
-Create or use a Supabase project and configure the required values in your local `local.properties` file.
-
-```properties
-SUPABASE_URL=YOUR_SUPABASE_URL
-SUPABASE_PUBLISHABLE_KEY=YOUR_SUPABASE_PUBLISHABLE_KEY
-```
-
-Use your own project configuration. Do not commit private credentials, service-role keys, or other secrets to GitHub.
-
-### 4. Build the application
-
-On Windows:
-
+## Build (Windows PowerShell)
 ```powershell
-.\gradlew.bat assembleDebug
+$env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"
+.\gradlew assembleDebug     # testing
+.\gradlew assembleRelease   # release, needs keystore.properties
 ```
 
-### 5. Find the APK
+## Releasing an update
+1. In `app/build.gradle.kts`, raise `versionCode` (next: 11) and `versionName` (next: 1.8.1).
+2. Run `.\gradlew assembleRelease`. Sign every release with the same keystore.
+3. Name the APK without spaces, for example `classwork-v1.8.1.apk`.
+4. Create a GitHub release with tag `v1.8.1` and attach the APK.
+5. In `version.json`, set `versionCode`, `versionName`, `apkUrl`, `sha256` (`Get-FileHash file.apk`), `notes` and `force`.
+6. Upload `version.json` to the root of the GitHub Pages repository.
+7. Test the update on a phone with the previous release.
 
-```text
-app/build/outputs/apk/debug/app-debug.apk
-```
+## Security
+Never commit or share `local.properties`, `keystore.properties`, `.jks` or `.keystore` files, `google-services.json`, service-account keys or `.env` files. Back up the release keystore: without it, existing users cannot update.
 
----
-
-## Download
-
-**Latest listed release: v1.6**
-
-[Download CLASSWORK v1.6 from GitHub Releases](https://github.com/rekhasrinandan9808-art/CLASSWORK/releases/tag/v1.6)
-
----
-
-## Backend
-
-CLASSWORK uses Supabase for backend services.
-
-The backend configuration must be completed before using features that depend on authentication, database access, or server-side functions.
-
-Never publish service-role keys, passwords, private certificates, or other sensitive configuration in the repository.
-
----
-
-## Project Information
-
-| Detail | Information |
-|---|---|
-| Project | CLASSWORK |
-| Package name | `com.genesyntech.classwork` |
-| Platform | Android |
-| Language | Kotlin |
-| UI Framework | Jetpack Compose |
-| Backend | Supabase |
-| Current listed release | v1.6 |
-| Developer brand | GENESYNTECH |
-
----
-
-## Contributing
-
-Contributions, suggestions, bug reports, and improvements are welcome.
-
-1. Fork this repository.
-2. Create a new branch.
-3. Make your changes.
-4. Test your changes.
-5. Submit a pull request.
-
-Please include a clear explanation of any bug fixes or new features.
-
----
-
-## License
-
-No license has been specified yet. All rights and permissions are reserved by the project owner unless a license is added to this repository.
-
----
-
-<p align="center">
-
-**CLASSWORK**
-
-*Study together. Learn together.*
-
-Developed under **GENESYNTECH**
-
-</p>
+## More
+See `LAUNCH_GUIDE.md`, `KNOWLEDGE_BASE_GUIDE.md` and `CHANGELOG.md`.
