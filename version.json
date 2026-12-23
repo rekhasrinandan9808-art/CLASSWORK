@@ -1,8 +1,8 @@
 {
-  "versionCode": 10,
-  "versionName": "1.8.0",
-  "apkUrl": "https://github.com/rekhasrinandan9808-art/CLASSWORK/releases/download/v1.8.0/classwork.v1.8.0.apk",
-  "sha256": "C5B0AD53DDE401F83482FC1F7CC535ABEC6B33529E53958D8D0C77E68A59A0EC",
-  "notes": "CLASSWORK 1.8.0 update.",
-  "force": false
+    "versionCode":  9,
+    "versionName":  "1.8.0",
+    "apkUrl":  "https://github.com/rekhasrinandan9808-art/CLASSWORK/releases/download/v1.8.0/classwork.v1.8.0.apk",
+    "sha256":  "C5B0AD53DDE401F83482FC1F7CC535ABEC6B33529E53958D8D0C77E68A59A0EC",
+    "notes":  "CLASSWORK 1.8.0 update.",
+    "force":  false
 }
